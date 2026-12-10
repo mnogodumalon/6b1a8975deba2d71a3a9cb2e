@@ -1,0 +1,20 @@
+{
+  "EntwuerfeDialog.tsx": {
+    "titel": "z. B. Neubau Stadtpark",
+    "planungsbuero": "z. B. Atelier Nord",
+    "kurzbeschreibung": "Worum geht es im Entwurf?"
+  },
+  "BeteiligungszeitraumDialog.tsx": {
+    "bezeichnung": "z. B. Bürgerbeteiligung 2026",
+    "startdatum": "Wann startet die Beteiligung?",
+    "enddatum": "Wann endet die Beteiligung?",
+    "hinweis_geschlossen": "Hinweis für die Teilnehmenden"
+  },
+  "StimmabgabeUndUmfrageDialog.tsx": {
+    "erster_favorit": "Welcher Entwurf gefällt am meisten?",
+    "zweiter_favorit": "Welcher Entwurf kommt danach?",
+    "grund_nie": "Was hält dich davon ab?",
+    "wuensche": "Was wünschst du dir?",
+    "postleitzahl": "z. B. 80331"
+  }
+}

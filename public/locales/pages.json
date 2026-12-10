@@ -1,0 +1,33 @@
+{
+  "pages": {
+    "en": {
+      "Abgegebene Stimmen": "Votes cast",
+      "Abstimmung": "Voting",
+      "Die Abstimmung ist seit {0} geschlossen — vorn liegt „{1}“.": "Voting has been closed since {0} — \"{1}\" is in the lead.",
+      "Die Abstimmung ist seit {0} geschlossen.": "Voting has been closed since {0}.",
+      "Die Beteiligung läuft bis {0} — aktuell vorn: „{1}“ mit {2} ersten Stimmen.": "Participation runs until {0} — currently leading: \"{1}\" with {2} first-choice votes.",
+      "Die Beteiligung läuft bis {0} — noch hat niemand abgestimmt.": "Participation runs until {0} — nobody has voted yet.",
+      "Die Beteiligung startet am {0} — bis dahin kannst du die Entwürfe vorbereiten.": "Participation starts on {0} — until then you can prepare the drafts.",
+      "Entwurf": "Draft",
+      "Ersten Entwurf anlegen": "Create first draft",
+      "Erster und zweiter Favorit zusammengezählt — {0}": "First and second favorites combined — {0}",
+      "Geschlossen": "Closed",
+      "Lege den Beteiligungszeitraum fest, damit die Abstimmung starten kann.": "Set the participation period so that voting can start.",
+      "Mit Wunsch im Freitext": "With free-text wish",
+      "Neuer Entwurf": "New draft",
+      "Neueste Wünsche (nur intern)": "Latest wishes (internal only)",
+      "Nicht festgelegt": "Not set",
+      "Noch kein Entwurf angelegt.": "No draft created yet.",
+      "Noch keine Wünsche eingegangen — sie erscheinen hier, sobald jemand etwas einträgt.": "No wishes received yet — they will appear here as soon as someone submits one.",
+      "Offen": "Open",
+      "Startet bald": "Starting soon",
+      "Stimmen je Entwurf": "Votes per draft",
+      "Zeitraum": "Period",
+      "Zeitraum bearbeiten": "Edit period",
+      "Zeitraum festlegen": "Set period",
+      "{0} × erster, {1} × zweiter Favorit": "{0} × first, {1} × second favorite",
+      "Öffentliche Seiten teilen": "Share public pages"
+    }
+  },
+  "v": 1
+}

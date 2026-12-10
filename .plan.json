@@ -1,0 +1,297 @@
+{
+  "version": 1,
+  "language": "de",
+  "understanding": {
+    "summary": "Der Stadtpark soll mit Bürgerbeteiligung neu gestaltet werden. Die Verwaltung pflegt die fünf Entwürfe der Planungsbüros mit Bild und Kurzbeschreibung. Auf einer öffentlichen Seite sehen Bürgerinnen und Bürger die Entwürfe, stimmen für bis zu zwei Favoriten und füllen danach einen anonymen Fragebogen aus (Parknutzung, Grund bei „Nie“, Begleitung, Altersgruppe der Kinder, Wünsche, Altersgruppe, Postleitzahl, alles freiwillig außer der Nutzungshäufigkeit). Eine zweite öffentliche Seite zeigt den Zwischenstand als Balken, die Freitexte lesen nur die Mitarbeitenden intern. Die Beteiligung läuft vom 1. bis 28. Februar, danach ist die Abstimmung geschlossen.",
+    "outside_users": [
+      {
+        "who": "Bürgerinnen und Bürger",
+        "does": "sehen die Entwürfe, stimmen für bis zu zwei Favoriten und beantworten anonym den Fragebogen"
+      },
+      {
+        "who": "Interessierte Besucher",
+        "does": "sehen den Zwischenstand der Stimmen je Entwurf als Balken"
+      }
+    ],
+    "roles": [
+      "Mitarbeitende der Verwaltung",
+      "Bürgerinnen und Bürger"
+    ],
+    "main_tasks": [
+      "Entwürfe mit Bild und Beschreibung pflegen",
+      "Beteiligungszeitraum und Hinweistext festlegen",
+      "Abgegebene Stimmen und Freitexte intern auswerten"
+    ],
+    "platform_roles": [
+      {
+        "persona": "Mitarbeitende der Verwaltung",
+        "role": "datenverarbeitung",
+        "apps": [
+          "entwuerfe",
+          "beteiligungszeitraum",
+          "stimmabgabe_und_umfrage"
+        ]
+      },
+      {
+        "persona": "Projektleitung",
+        "role": "administrator",
+        "apps": [
+          "entwuerfe",
+          "beteiligungszeitraum",
+          "stimmabgabe_und_umfrage"
+        ]
+      }
+    ],
+    "wish_kind": "plain",
+    "wish_signals": []
+  },
+  "flows": [],
+  "public_pages": [
+    {
+      "slug": "park-abstimmung",
+      "purpose": "Bürgerinnen und Bürger sehen die Entwürfe mit Bild und Kurzbeschreibung, wählen bis zu zwei Favoriten und beantworten danach anonym den kurzen Fragebogen. Der Beteiligungszeitraum mit Hinweistext wird angezeigt. Es werden keine Namen oder E-Mails erfasst.",
+      "designed": true,
+      "view": true,
+      "publish": true,
+      "lists": [
+        {
+          "entity": "entwuerfe",
+          "columns": [
+            "titel",
+            "planungsbuero",
+            "bild",
+            "kurzbeschreibung"
+          ],
+          "filter": null,
+          "max_records": null
+        },
+        {
+          "entity": "beteiligungszeitraum",
+          "columns": [
+            "bezeichnung",
+            "startdatum",
+            "enddatum",
+            "hinweis_geschlossen"
+          ],
+          "filter": null,
+          "max_records": null
+        }
+      ],
+      "creates": [
+        {
+          "entity": "stimmabgabe_und_umfrage",
+          "fields": {
+            "erster_favorit": "picked",
+            "zweiter_favorit": "picked",
+            "nutzungshaeufigkeit": "user",
+            "grund_nie": "user",
+            "begleitung": "user",
+            "altersgruppe_kinder": "user",
+            "wuensche": "user",
+            "altersgruppe_person": "user",
+            "postleitzahl": "user"
+          },
+          "fixed": {},
+          "multiple": false,
+          "show_when": [
+            {
+              "field": "grund_nie",
+              "when": "nutzungshaeufigkeit",
+              "values": [
+                "nie"
+              ],
+              "op": "in",
+              "required": false,
+              "unheld": ""
+            },
+            {
+              "field": "altersgruppe_kinder",
+              "when": "begleitung",
+              "values": [
+                "mit_kindern"
+              ],
+              "op": "in",
+              "required": false,
+              "unheld": ""
+            }
+          ],
+          "previews": [],
+          "derived": []
+        }
+      ],
+      "visitor_fields": [],
+      "page_sets": [],
+      "record_key": {},
+      "editable": {},
+      "edit_own": false,
+      "link_param": null,
+      "door_per_record": null,
+      "vote": null,
+      "entry": {
+        "entity": "stimmabgabe_und_umfrage",
+        "fields": [
+          {
+            "key": "zweiter_favorit",
+            "required": false,
+            "pick": {
+              "entity": "entwuerfe",
+              "title": "titel"
+            }
+          },
+          {
+            "key": "nutzungshaeufigkeit",
+            "required": true
+          },
+          {
+            "key": "grund_nie",
+            "required": false,
+            "when": {
+              "field": "nutzungshaeufigkeit",
+              "values": [
+                "nie"
+              ],
+              "op": "in"
+            }
+          },
+          {
+            "key": "begleitung",
+            "required": false
+          },
+          {
+            "key": "altersgruppe_kinder",
+            "required": false,
+            "when": {
+              "field": "begleitung",
+              "values": [
+                "mit_kindern"
+              ],
+              "op": "in"
+            }
+          },
+          {
+            "key": "wuensche",
+            "required": false
+          },
+          {
+            "key": "altersgruppe_person",
+            "required": false
+          },
+          {
+            "key": "postleitzahl",
+            "required": false
+          }
+        ],
+        "linkRef": null,
+        "shownRef": "erster_favorit",
+        "subject": {
+          "entity": "entwuerfe",
+          "parentRef": null,
+          "mode": "all",
+          "conditions": [],
+          "maxRecords": null,
+          "title": "titel",
+          "body": [
+            "planungsbuero",
+            "kurzbeschreibung"
+          ],
+          "scopedByDoor": false
+        },
+        "keyField": null,
+        "deviceFields": [],
+        "entries": null,
+        "reads": {
+          "entwuerfe": []
+        },
+        "unheld": [
+          {
+            "id": "c-favoriten-verschieden",
+            "kind": "custom",
+            "why": "the page does not check this rule before sending"
+          }
+        ],
+        "systemFields": [],
+        "multiRef": null,
+        "parent": null,
+        "children": null,
+        "previews": [],
+        "overview": null,
+        "choices": []
+      },
+      "brief": "# Public page `park-abstimmung` — you draw its view\nBürgerinnen und Bürger sehen die Entwürfe mit Bild und Kurzbeschreibung, wählen bis zu zwei Favoriten und beantworten danach anonym den kurzen Fragebogen. Der Beteiligungszeitraum mit Hinweistext wird angezeigt. Es werden keine Namen oder E-Mails erfasst.\n\n## The owner's words (read for what the page should feel and say — the plan above decides what it DOES)\n> Wir möchten die Bürgerinnen und Bürger an der Neugestaltung unseres Stadtparks beteiligen. Es gibt fünf Entwürfe von Planungsbüros (mit Bild und kurzer Beschreibung), die wir im System pflegen.\n> \n> Öffentlich soll man die Entwürfe ansehen und für bis zu zwei Favoriten stimmen können. Danach folgt ein kurzer Fragebogen: Wie oft nutzen Sie den Park (täglich, wöchentlich, selten, nie)? Wer nie hingeht, soll gefragt werden, warum nicht. Mit wem sind Sie meistens dort (allein, mit Kindern, mit Hund, mit Freunden), mehrere Antworten möglich. Wer „mit Kindern“ ankreuzt, bekommt zusätzlich die Frage, welche Altersgruppe. Am Ende ein Freitextfeld für Wünsche, Altersgruppe der Person und Postleitzahl, alles freiwillig.\n> \n> Wir wollen keine Namen und keine E-Mails sammeln, die Umfrage ist anonym.\n> \n> Auf einer zweiten öffentlichen Seite soll man den Zwischenstand sehen: wie viele Stimmen jeder Entwurf hat, als Balken. Die Freitexte zeigen wir nicht öffentlich, die lesen wir intern.\n> \n> Jede Person soll nur einmal abstimmen dürfen. Die Beteiligung läuft vom 1. bis 28. Februar, danach soll die Abstimmung geschlossen sein.\n\n## Your hook — everything the page DOES is in it\n`import { useParkAbstimmungPage } from '@/lib/journey/pages/ParkAbstimmung';` then `const page = useParkAbstimmungPage();` — reading the records, the visitor's input, the choices, the checks of the plan, the draft, the send and what was sent are GENERATED from the plan. You write ONLY how the page looks and what it says: `src/pages/public/ParkAbstimmungView.tsx` with `export default function ParkAbstimmungView()`. Nothing else, no surface fragment — the page's declaration comes from the plan.\n- The types: `.lane-context.md` → „Designed page hooks“ (`ParkAbstimmungPage` and the view models it returns).\n- The reference: `src/components/public/DesignedEntry.tsx` draws the same hook today and stays the page when your view fails its gates. Read it for HOW each part is wired (which block, which prop); make the page better for this visitor and this purpose, never different in what it does.\n- `page.state`: loading · unavailable · missing-link (opened without its link) · empty (nothing to choose) · open · sent — every state gets its own screen with a sentence for the visitor; `page.retry()` after unavailable.\n- `page.heading`, `page.lead` (the owner's words), `page.facts` (what the page says about its record) — and `page.entry` — the shown record, the visitor's input (`page.entry.form`, its wizard and picks), the send, what was sent, the entries so far.\n\n## What the visitor fills — `stimmabgabe_und_umfrage`, through `page.entry`\n- `zweiter_favorit` „Zweiter Favorit“: a choice of `{'entity': 'entwuerfe', 'title': 'titel'}` — `page.entry.pickOf('zweiter_favorit')` (drawn as the reference does), never a typed id\n- `nutzungshaeufigkeit` „Wie oft nutzt du den Park?“ (required): `<Bound form={page.entry.form} name=… />`\n- `grund_nie` „Warum nutzt du den Park nie? (nur bei Antwort Nie)“: `<Bound form={page.entry.form} name=… />`\n- `begleitung` „Mit wem bist du meistens im Park?“: `<Bound form={page.entry.form} name=… />`\n- `altersgruppe_kinder` „Welche Altersgruppe haben deine Kinder? (nur bei Antwort Mit Kindern)“: `<Bound form={page.entry.form} name=… />`\n- `wuensche` „Deine Wünsche für den Park“: `<Bound form={page.entry.form} name=… />`\n- `altersgruppe_person` „Deine Altersgruppe“: `<Bound form={page.entry.form} name=… />`\n- `postleitzahl` „Postleitzahl“: `<Bound form={page.entry.form} name=… />`\n- A field with a custom part (`page.entry.fieldBlock(key)`) and every `page.entry.displayBlocks` entry are drawn through `<CustomSlot>` exactly as the reference does — never redrawn by hand.\n\n## The `entwuerfe` record the entry is about\n- When `page.entry.needsPick`, the visitor picks one of `page.entry.subjects` FIRST — draw them as the reference's subject choice does (`role=\"radio\"` buttons, `aria-checked={page.entry.picked === r.id}`, `onClick={() => page.entry.pick(r.id)}`) and mark it when `page.entry.tried && !page.entry.subject`. Without the pick the send refuses — a page that does not draw it can never be sent.\n- `page.entry.subject` is the picked or shown record — show its name where the entry speaks of it.\n\n## Built like a flow page — steps, „Prüfen“, the sent screen\n- `page.entry.wizard` is set: `steps` (the fields of each input step), `step`, `go(n)`, `check()`, `pickStep`, `kinds`, `draftKey`, `review`. Draw it like a flow page — the reference's wizard branch is the pattern to copy:\n  - `<IntentWizardShell currentStep={wizard.step} onStepChange={wizard.go} forms={[page.entry.form]} draftKey={wizard.draftKey}>` with ONE `<WizardStep label=…>` per `wizard.steps` entry, in that order — never a step of your own, never one under a condition;\n  - each input step: its fields, then `<StepNav onNext={wizard.check} />` (the record to pick on `wizard.pickStep`);\n  - `wizard.kinds[i]` says WHOSE fields step i asks: 'main' → `page.entry.form`; 'parent' → `page.entry.parent.form` (title `page.entry.parent.label`); 'children' / 'also' → `page.entry.children` / `page.entry.also`, drawn exactly as the reference draws them. A step drawn with another record's form is empty and its „Weiter“ refuses — the visitor is stuck;\n  - then the `<WizardStep label=\"Prüfen\">` with `<SummaryStep forms={[page.entry.form]} submit={page.entry.submit} variants={[{ id: 'send', label: …, confirm: () => page.entry.send() }]} />` — the send is only there;\n  - `page.state === 'sent'`: the success screen (`data-journey-success`, what was sent from `page.entry.sent`, `page.entry.another()` as a small second button `data-journey-again`) — the form is gone.\n- Never one flat form with every field: check-public and render-smoke refuse it.\n- The plan's steps (the hook holds them in this order):\n  1. „Deine Favoriten“: `zweiter_favorit`\n  2. „Dein Park“: `nutzungshaeufigkeit`, `grund_nie`, `begleitung`, `altersgruppe_kinder`\n  3. „Über dich“: `wuensche`, `altersgruppe_person`, `postleitzahl`\n- Next to the send button: `page.entry.blocked` (why the send stopped where no field says it) and `page.entry.submit.error` — each in a `role=\"alert\"` paragraph. A send that stops says why.\n\n## Lists beside the main part — `page.lists`\n- `page.lists.beteiligungszeitraum` „Beteiligungszeitraum“: `.records` (already narrowed to the linked record and ordered), `.text(r, key)` for a value — a reference reads as its record's name\n- Every list here is part of the plan: draw each one, its wrapper with `data-display=\"<entity>\"` and each row with `data-display-row={r.id}` — the build walks the page and proves what the list shows (V2 on 0.0.678: a view left out the teacher's times, and the date was picked blind).\n- Never filter or match these records by a reference's text: it is a display name, not a key (G5 on 0.0.670: a view matched it against the title and showed no programme at all).\n- Where the purpose asks for an evaluation (a ranking, a tally, a result per option), compute it from `.records` in the view — count or sum by a field's VALUE (`r.fields[key]`), sort, show the top — and keep `data-display` on its wrapper; otherwise draw the rows in the order they come.\n\n- Step titles: `page.stepTitles[n - 1]` for input step n — as the `<WizardStep label>` (the shell draws it as the step's heading: no heading of your own, V2 on 0.0.680 showed every title twice) and on the „Weiter“ that leads to it; never „Schritt n“ where a title is given (V2 on 0.0.678).\n\n## The planned words — use them as they stand\n- These are the texts the plan decided for this page; where one is given, it is the text (translate nothing, add no second sentence that says the same):\n- the lead under the heading: „Schau dir die Entwürfe an, wähle bis zu zwei Favoriten und beantworte danach ein paar kurze Fragen. Alles bleibt anonym.“\n- the sentence above the form: „Welche Entwürfe gefallen dir am besten?“\n- the send button: „Stimme abgeben“\n- the thanks after the send: „Danke für deine Teilnahme!“\n- label of `zweiter_favorit`: „Zweiter Favorit (optional)“\n- label of `nutzungshaeufigkeit`: „Wie oft nutzt du den Park?“\n- label of `grund_nie`: „Warum nutzt du den Park nie?“\n- label of `begleitung`: „Mit wem bist du meistens im Park?“\n- label of `altersgruppe_kinder`: „Welche Altersgruppe haben deine Kinder?“\n- label of `wuensche`: „Deine Wünsche für den Park“\n- label of `altersgruppe_person`: „Deine Altersgruppe (freiwillig)“\n- label of `postleitzahl`: „Postleitzahl (freiwillig)“\n- placeholder of `zweiter_favorit`: „Einen weiteren Entwurf wählen“\n- placeholder of `grund_nie`: „Erzähl uns kurz, woran es liegt“\n- placeholder of `wuensche`: „Was wünschst du dir? (freiwillig)“\n- placeholder of `postleitzahl`: „z. B. 12345“\n\n## Real examples\n- `.smoke/records.json` holds up to five real records of `entwuerfe`, `beteiligungszeitraum` (`{entity: [{id, fields}]}`) when the app has some — read it ONCE to see how long names are, which fields are empty, what a date looks like. Draw for data like that; never copy a record into the page.\n\n## Rules\n- Say nothing the page does not hold: no promise (a reply, a confirmation mail, a callback, a deadline), no claim about availability, prices or rules unless it comes from the hook's data or a control the visitor sees. Wrong: „Wir melden uns innerhalb von 24 Stunden.“ Right: the planned thanks, or what `page.entry.sent` shows.\n- Never `page.base.port`, never create/update/delete, never fetch, never `@/lib/publicClient`, never useStepForm/useJourneySubmit/useLiveList/useRecordSearch/usePublicPage — check-public refuses them next to the hook.\n- No checks of your own: the hook's send refuses what the plan forbids and names the reason; show it where the reference shows it. A rule from the purpose that the hook does not hold is NOT yours to add — say nothing about it.\n- Every control a thumb presses — button, chip, radio, checkbox, stepper, a map's own controls — has a label and a hit area of at least 44 × 44 px (`min-h-11 min-w-11`); a 28 px radio is a miss on a phone.\n- The words are in the app's language, short, for a visitor who sees this page once.\n- Last step: `node scripts/check-staging.mjs .public-staging/ParkAbstimmungView.tsx` must print `check-staging: OK`.\n"
+    },
+    {
+      "slug": "zwischenstand",
+      "purpose": "Zeigt öffentlich, wie viele Stimmen jeder Entwurf bisher hat, als Balken (erster und zweiter Favorit). Freitexte und Angaben des Fragebogens werden nicht gezeigt.",
+      "designed": true,
+      "view": true,
+      "publish": true,
+      "lists": [
+        {
+          "entity": "entwuerfe",
+          "columns": [
+            "titel",
+            "planungsbuero"
+          ],
+          "filter": null,
+          "max_records": null
+        },
+        {
+          "entity": "stimmabgabe_und_umfrage",
+          "columns": [
+            "erster_favorit",
+            "zweiter_favorit"
+          ],
+          "filter": null,
+          "max_records": null
+        }
+      ],
+      "creates": [],
+      "visitor_fields": [],
+      "page_sets": [],
+      "record_key": {},
+      "editable": {},
+      "edit_own": false,
+      "link_param": null,
+      "door_per_record": null,
+      "vote": null,
+      "entry": null,
+      "brief": "# Public page `zwischenstand` — you draw its view\nZeigt öffentlich, wie viele Stimmen jeder Entwurf bisher hat, als Balken (erster und zweiter Favorit). Freitexte und Angaben des Fragebogens werden nicht gezeigt.\n\n## The owner's words (read for what the page should feel and say — the plan above decides what it DOES)\n> Wir möchten die Bürgerinnen und Bürger an der Neugestaltung unseres Stadtparks beteiligen. Es gibt fünf Entwürfe von Planungsbüros (mit Bild und kurzer Beschreibung), die wir im System pflegen.\n> \n> Öffentlich soll man die Entwürfe ansehen und für bis zu zwei Favoriten stimmen können. Danach folgt ein kurzer Fragebogen: Wie oft nutzen Sie den Park (täglich, wöchentlich, selten, nie)? Wer nie hingeht, soll gefragt werden, warum nicht. Mit wem sind Sie meistens dort (allein, mit Kindern, mit Hund, mit Freunden), mehrere Antworten möglich. Wer „mit Kindern“ ankreuzt, bekommt zusätzlich die Frage, welche Altersgruppe. Am Ende ein Freitextfeld für Wünsche, Altersgruppe der Person und Postleitzahl, alles freiwillig.\n> \n> Wir wollen keine Namen und keine E-Mails sammeln, die Umfrage ist anonym.\n> \n> Auf einer zweiten öffentlichen Seite soll man den Zwischenstand sehen: wie viele Stimmen jeder Entwurf hat, als Balken. Die Freitexte zeigen wir nicht öffentlich, die lesen wir intern.\n> \n> Jede Person soll nur einmal abstimmen dürfen. Die Beteiligung läuft vom 1. bis 28. Februar, danach soll die Abstimmung geschlossen sein.\n\n## Your hook — everything the page DOES is in it\n`import { useZwischenstandPage } from '@/lib/journey/pages/Zwischenstand';` then `const page = useZwischenstandPage();` — reading the records, the visitor's input, the choices, the checks of the plan, the draft, the send and what was sent are GENERATED from the plan. You write ONLY how the page looks and what it says: `src/pages/public/ZwischenstandView.tsx` with `export default function ZwischenstandView()`. Nothing else, no surface fragment — the page's declaration comes from the plan.\n- The types: `.lane-context.md` → „Designed page hooks“ (`ZwischenstandPage` and the view models it returns).\n- The reference: `src/components/public/DesignedList.tsx` draws the same hook today and stays the page when your view fails its gates. Read it for HOW each part is wired (which block, which prop); make the page better for this visitor and this purpose, never different in what it does.\n- `page.state`: loading · unavailable · missing-link (opened without its link) · ready — every state gets its own screen with a sentence for the visitor; `page.retry()` after unavailable.\n- `page.heading`, `page.lead` (the owner's words), `page.facts` (what the page says about its record) — and `page.list` — the records, search and filters, paging; `page.counters` — the counts the plan names.\n\n## Lists beside the main part — `page.lists`\n- `page.lists.stimmabgabe_und_umfrage` „Stimmabgabe und Umfrage“: `.records` (already narrowed to the linked record and ordered), `.text(r, key)` for a value — a reference reads as its record's name\n- Every list here is part of the plan: draw each one, its wrapper with `data-display=\"<entity>\"` and each row with `data-display-row={r.id}` — the build walks the page and proves what the list shows (V2 on 0.0.678: a view left out the teacher's times, and the date was picked blind).\n- Never filter or match these records by a reference's text: it is a display name, not a key (G5 on 0.0.670: a view matched it against the title and showed no programme at all).\n- Where the purpose asks for an evaluation (a ranking, a tally, a result per option), compute it from `.records` in the view — count or sum by a field's VALUE (`r.fields[key]`), sort, show the top — and keep `data-display` on its wrapper; otherwise draw the rows in the order they come.\n\n## The planned words — use them as they stand\n- These are the texts the plan decided for this page; where one is given, it is the text (translate nothing, add no second sentence that says the same):\n- above the heading: „Stadtpark-Beteiligung“\n- the lead under the heading: „So viele Stimmen haben die Entwürfe bisher erhalten.“\n- what an empty list says: „Noch sind keine Entwürfe eingetragen.“\n- the planned display form of the list: `list` — keep it\n\n## Real examples\n- `.smoke/records.json` holds up to five real records of `entwuerfe`, `stimmabgabe_und_umfrage` (`{entity: [{id, fields}]}`) when the app has some — read it ONCE to see how long names are, which fields are empty, what a date looks like. Draw for data like that; never copy a record into the page.\n\n## Rules\n- Say nothing the page does not hold: no promise (a reply, a confirmation mail, a callback, a deadline), no claim about availability, prices or rules unless it comes from the hook's data or a control the visitor sees. Wrong: „Wir melden uns innerhalb von 24 Stunden.“ Right: the planned thanks, or what `page.entry.sent` shows.\n- Never `page.base.port`, never create/update/delete, never fetch, never `@/lib/publicClient`, never useStepForm/useJourneySubmit/useLiveList/useRecordSearch/usePublicPage — check-public refuses them next to the hook.\n- No checks of your own: the hook's send refuses what the plan forbids and names the reason; show it where the reference shows it. A rule from the purpose that the hook does not hold is NOT yours to add — say nothing about it.\n- Every control a thumb presses — button, chip, radio, checkbox, stepper, a map's own controls — has a label and a hit area of at least 44 × 44 px (`min-h-11 min-w-11`); a 28 px radio is a miss on a phone.\n- The words are in the app's language, short, for a visitor who sees this page once.\n- Last step: `node scripts/check-staging.mjs .public-staging/ZwischenstandView.tsx` must print `check-staging: OK`.\n"
+    }
+  ],
+  "tools": [
+    {
+      "id": "stimme-ausserhalb-zeitraum-entfernen",
+      "purpose": "Läuft bei jeder neuen Stimmabgabe. Liegt das heutige Datum vor dem Startdatum oder nach dem Enddatum des Beteiligungszeitraums, wird die Stimmabgabe wieder gelöscht, damit nach dem 28. Februar nichts mehr zählt. Ohne Eintrag im Beteiligungszeitraum bleibt die Stimmabgabe bestehen."
+    }
+  ],
+  "covered_by_platform": [
+    {
+      "wish": "Die Freitexte lesen wir intern",
+      "feature": "list_page"
+    },
+    {
+      "wish": "Entwürfe im System pflegen",
+      "feature": "record_form"
+    },
+    {
+      "wish": "Stimmen je Entwurf auswerten",
+      "feature": "distribution_view"
+    }
+  ],
+  "ownership": {},
+  "dashboard": {
+    "focus": [
+      "Anzahl abgegebener Stimmen",
+      "Stimmen je Entwurf (erster und zweiter Favorit)",
+      "Aktueller Beteiligungszeitraum und ob die Abstimmung offen ist",
+      "Neueste Wünsche im Freitext zum internen Lesen"
+    ],
+    "hints": [
+      "Freitexte nur intern anzeigen",
+      "Umfrage bleibt anonym: keine Namen oder E-Mails"
+    ],
+    "views": [],
+    "writes": [],
+    "wishes": []
+  }
+}

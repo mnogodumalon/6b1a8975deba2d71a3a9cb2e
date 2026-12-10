@@ -1,0 +1,479 @@
+{
+  "appgroup_id": "6b1a8975deba2d71a3a9cb2e",
+  "appgroup_name": "Dashboard (3 Apps)",
+  "apps": {
+    "entwuerfe": {
+      "app_id": "6b1a8964966a71274666f8b2",
+      "name": "Entwürfe",
+      "main": false,
+      "controls": {
+        "titel": {
+          "kind": "textcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b1a8964966a71274666f8b2/controls/titel",
+          "identifier": "titel",
+          "label": "Titel des Entwurfs",
+          "type": "string",
+          "subtype": "text",
+          "fulltype": "string/text",
+          "description": "A string value not longer than 4000 characters (or `null`/`None`).",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": true,
+          "in_text": true,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "planungsbuero": {
+          "kind": "textcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b1a8964966a71274666f8b2/controls/planungsbuero",
+          "identifier": "planungsbuero",
+          "label": "Planungsbüro",
+          "type": "string",
+          "subtype": "text",
+          "fulltype": "string/text",
+          "description": "A string value not longer than 4000 characters (or `null`/`None`).",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": true,
+          "in_text": true,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "bild": {
+          "kind": "filecontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b1a8964966a71274666f8b2/controls/bild",
+          "identifier": "bild",
+          "label": "Bild des Entwurfs",
+          "type": "file",
+          "subtype": null,
+          "fulltype": "file",
+          "description": "An uploaded file (or `null`/`None`).\n\nThe field value will be the URL to download the file in the form `https://my.living-apps.de/files/6b1a8964966a71274666f8b2/data/<record-id>/<control-identifier>/<internal-id>` (or `null`/`None`).",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "kurzbeschreibung": {
+          "kind": "textareacontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b1a8964966a71274666f8b2/controls/kurzbeschreibung",
+          "identifier": "kurzbeschreibung",
+          "label": "Kurzbeschreibung",
+          "type": "string",
+          "subtype": "textarea",
+          "fulltype": "string/textarea",
+          "description": "A string value that can contain multiple lines of text (or `null`/`None`).",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null
+        }
+      }
+    },
+    "beteiligungszeitraum": {
+      "app_id": "6b1a8968f8f8c549a5707809",
+      "name": "Beteiligungszeitraum",
+      "main": false,
+      "controls": {
+        "bezeichnung": {
+          "kind": "textcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b1a8968f8f8c549a5707809/controls/bezeichnung",
+          "identifier": "bezeichnung",
+          "label": "Bezeichnung",
+          "type": "string",
+          "subtype": "text",
+          "fulltype": "string/text",
+          "description": "A string value not longer than 4000 characters (or `null`/`None`).",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": true,
+          "in_text": true,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "startdatum": {
+          "kind": "datecontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b1a8968f8f8c549a5707809/controls/startdatum",
+          "identifier": "startdatum",
+          "label": "Startdatum",
+          "type": "date",
+          "subtype": "date",
+          "fulltype": "date/date",
+          "description": "A calendar date consisting of year, month and day (or `null`/`None`)\n\nThe field value will be a string in the format `<YYYY>-<MM>-<DD>` (or `null`/`None`).\n\nFor example: `2000-02-29`.\n\nFor `POST`/`PUT`/`PATCH` requests the REST API uses a liberal parsing approach so that strings like `2026`, `February 29, 2000 12:34 MEST`, `letztes Jahr` etc. will be accepted as value date values. However this runs the risk of parsing ambiguous values incorrectly. To ensure reliable parsing it is best to use the canonical format specified above.",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": true,
+          "in_text": true,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "enddatum": {
+          "kind": "datecontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b1a8968f8f8c549a5707809/controls/enddatum",
+          "identifier": "enddatum",
+          "label": "Enddatum",
+          "type": "date",
+          "subtype": "date",
+          "fulltype": "date/date",
+          "description": "A calendar date consisting of year, month and day (or `null`/`None`)\n\nThe field value will be a string in the format `<YYYY>-<MM>-<DD>` (or `null`/`None`).\n\nFor example: `2000-02-29`.\n\nFor `POST`/`PUT`/`PATCH` requests the REST API uses a liberal parsing approach so that strings like `2026`, `February 29, 2000 12:34 MEST`, `letztes Jahr` etc. will be accepted as value date values. However this runs the risk of parsing ambiguous values incorrectly. To ensure reliable parsing it is best to use the canonical format specified above.",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "hinweis_geschlossen": {
+          "kind": "textareacontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b1a8968f8f8c549a5707809/controls/hinweis_geschlossen",
+          "identifier": "hinweis_geschlossen",
+          "label": "Hinweistext bei geschlossener Abstimmung",
+          "type": "string",
+          "subtype": "textarea",
+          "fulltype": "string/textarea",
+          "description": "A string value that can contain multiple lines of text (or `null`/`None`).",
+          "required": false,
+          "in_list": true,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null
+        }
+      }
+    },
+    "stimmabgabe_und_umfrage": {
+      "app_id": "6b1a8969379c071090696246",
+      "name": "Stimmabgabe und Umfrage",
+      "main": false,
+      "controls": {
+        "erster_favorit": {
+          "kind": "applookupselectcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b1a8969379c071090696246/controls/erster_favorit",
+          "identifier": "erster_favorit",
+          "label": "Erster Favorit",
+          "type": "applookup",
+          "subtype": "select",
+          "fulltype": "applookup/select",
+          "description": "A reference to a LivingApp record from the target lookup app 'Entwürfe' with the id `6b1a8964966a71274666f8b2` (or `null`/`None`).\n\nThe field value will be a valid record URL in the form `https://my.living-apps.de/rest/v1/apps/6b1a8964966a71274666f8b2/records/<record-id>` (or `null`/`None`).\n\nWhen writing, either pass a record URL through exactly as this API returned it, or send the portable relative form `/apps/6b1a8964966a71274666f8b2/records/<record-id>`. Other equivalent record-URL forms are accepted as well.\n\nDisplayed as single-select field in HTML pages.",
+          "required": false,
+          "in_list": true,
+          "in_mobile_list": true,
+          "in_text": true,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null,
+          "lookup_app": "https://my.living-apps.de/rest/v1/apps/6b1a8964966a71274666f8b2",
+          "on_delete": null
+        },
+        "zweiter_favorit": {
+          "kind": "applookupselectcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b1a8969379c071090696246/controls/zweiter_favorit",
+          "identifier": "zweiter_favorit",
+          "label": "Zweiter Favorit",
+          "type": "applookup",
+          "subtype": "select",
+          "fulltype": "applookup/select",
+          "description": "A reference to a LivingApp record from the target lookup app 'Entwürfe' with the id `6b1a8964966a71274666f8b2` (or `null`/`None`).\n\nThe field value will be a valid record URL in the form `https://my.living-apps.de/rest/v1/apps/6b1a8964966a71274666f8b2/records/<record-id>` (or `null`/`None`).\n\nWhen writing, either pass a record URL through exactly as this API returned it, or send the portable relative form `/apps/6b1a8964966a71274666f8b2/records/<record-id>`. Other equivalent record-URL forms are accepted as well.\n\nDisplayed as single-select field in HTML pages.",
+          "required": false,
+          "in_list": true,
+          "in_mobile_list": true,
+          "in_text": true,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null,
+          "lookup_app": "https://my.living-apps.de/rest/v1/apps/6b1a8964966a71274666f8b2",
+          "on_delete": null
+        },
+        "nutzungshaeufigkeit": {
+          "kind": "lookupradiocontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b1a8969379c071090696246/controls/nutzungshaeufigkeit",
+          "identifier": "nutzungshaeufigkeit",
+          "label": "Wie oft nutzt du den Park?",
+          "type": "lookup",
+          "subtype": "radio",
+          "fulltype": "lookup/radio",
+          "description": "One selected option of multiple available options (or `null`/`None`).\n\nThe available options are defined in the `lookup_data` attribute of this control.\n\nThe field value will be the key in this `lookup_data` attribute (or `null`/`None`).\n\nDisplayed as radio button fields in HTML pages.",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null,
+          "lookup_data": {
+            "taeglich": "Täglich",
+            "woechentlich": "Wöchentlich",
+            "selten": "Selten",
+            "nie": "Nie"
+          },
+          "lookup_items": {
+            "taeglich": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Täglich",
+              "translations": null
+            },
+            "woechentlich": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Wöchentlich",
+              "translations": null
+            },
+            "selten": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Selten",
+              "translations": null
+            },
+            "nie": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Nie",
+              "translations": null
+            }
+          }
+        },
+        "grund_nie": {
+          "kind": "textareacontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b1a8969379c071090696246/controls/grund_nie",
+          "identifier": "grund_nie",
+          "label": "Warum nutzt du den Park nie? (nur bei Antwort Nie)",
+          "type": "string",
+          "subtype": "textarea",
+          "fulltype": "string/textarea",
+          "description": "A string value that can contain multiple lines of text (or `null`/`None`).",
+          "required": false,
+          "in_list": true,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "begleitung": {
+          "kind": "multiplecheckboxlookupcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b1a8969379c071090696246/controls/begleitung",
+          "identifier": "begleitung",
+          "label": "Mit wem bist du meistens im Park?",
+          "type": "multiplelookup",
+          "subtype": "checkbox",
+          "fulltype": "multiplelookup/checkbox",
+          "description": "Arbitrary number of selected options out of multiple available ones.\n\nThe available options are defined in the `lookup_data` attribute of this control.\n\nThe field value will be a list of keys from this `lookup_data` attribute.\n\nDisplayed as multiple checkbox fields in HTML pages.",
+          "required": false,
+          "in_list": true,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null,
+          "lookup_data": {
+            "allein": "Allein",
+            "mit_kindern": "Mit Kindern",
+            "mit_hund": "Mit Hund",
+            "mit_freunden": "Mit Freunden"
+          },
+          "lookup_items": {
+            "allein": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Allein",
+              "translations": null
+            },
+            "mit_kindern": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Mit Kindern",
+              "translations": null
+            },
+            "mit_hund": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Mit Hund",
+              "translations": null
+            },
+            "mit_freunden": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Mit Freunden",
+              "translations": null
+            }
+          }
+        },
+        "altersgruppe_kinder": {
+          "kind": "multiplecheckboxlookupcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b1a8969379c071090696246/controls/altersgruppe_kinder",
+          "identifier": "altersgruppe_kinder",
+          "label": "Welche Altersgruppe haben deine Kinder? (nur bei Antwort Mit Kindern)",
+          "type": "multiplelookup",
+          "subtype": "checkbox",
+          "fulltype": "multiplelookup/checkbox",
+          "description": "Arbitrary number of selected options out of multiple available ones.\n\nThe available options are defined in the `lookup_data` attribute of this control.\n\nThe field value will be a list of keys from this `lookup_data` attribute.\n\nDisplayed as multiple checkbox fields in HTML pages.",
+          "required": false,
+          "in_list": false,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": null,
+          "in_expert_search": true,
+          "translations": null,
+          "lookup_data": {
+            "alter_0_3": "0 bis 3 Jahre",
+            "alter_4_6": "4 bis 6 Jahre",
+            "alter_7_12": "7 bis 12 Jahre",
+            "alter_13_17": "13 bis 17 Jahre"
+          },
+          "lookup_items": {
+            "alter_0_3": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "0 bis 3 Jahre",
+              "translations": null
+            },
+            "alter_4_6": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "4 bis 6 Jahre",
+              "translations": null
+            },
+            "alter_7_12": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "7 bis 12 Jahre",
+              "translations": null
+            },
+            "alter_13_17": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "13 bis 17 Jahre",
+              "translations": null
+            }
+          }
+        },
+        "wuensche": {
+          "kind": "textareacontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b1a8969379c071090696246/controls/wuensche",
+          "identifier": "wuensche",
+          "label": "Deine Wünsche für den Park",
+          "type": "string",
+          "subtype": "textarea",
+          "fulltype": "string/textarea",
+          "description": "A string value that can contain multiple lines of text (or `null`/`None`).",
+          "required": false,
+          "in_list": false,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": null,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "altersgruppe_person": {
+          "kind": "lookupselectcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b1a8969379c071090696246/controls/altersgruppe_person",
+          "identifier": "altersgruppe_person",
+          "label": "Deine Altersgruppe",
+          "type": "lookup",
+          "subtype": "select",
+          "fulltype": "lookup/select",
+          "description": "One selected option of multiple available options (or `null`/`None`).\n\nThe available options are defined in the `lookup_data` attribute of this control.\n\nThe field value will be the key in this `lookup_data` attribute (or `null`/`None`).\n\nDisplayed as single-select field in HTML pages.",
+          "required": false,
+          "in_list": false,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": null,
+          "in_expert_search": true,
+          "translations": null,
+          "lookup_data": {
+            "unter_18": "Unter 18 Jahre",
+            "alter_18_29": "18 bis 29 Jahre",
+            "alter_30_49": "30 bis 49 Jahre",
+            "alter_50_64": "50 bis 64 Jahre",
+            "alter_65_plus": "65 Jahre und älter"
+          },
+          "lookup_items": {
+            "unter_18": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Unter 18 Jahre",
+              "translations": null
+            },
+            "alter_18_29": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "18 bis 29 Jahre",
+              "translations": null
+            },
+            "alter_30_49": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "30 bis 49 Jahre",
+              "translations": null
+            },
+            "alter_50_64": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "50 bis 64 Jahre",
+              "translations": null
+            },
+            "alter_65_plus": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "65 Jahre und älter",
+              "translations": null
+            }
+          }
+        },
+        "postleitzahl": {
+          "kind": "textcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b1a8969379c071090696246/controls/postleitzahl",
+          "identifier": "postleitzahl",
+          "label": "Postleitzahl",
+          "type": "string",
+          "subtype": "text",
+          "fulltype": "string/text",
+          "description": "A string value not longer than 4000 characters (or `null`/`None`).",
+          "required": false,
+          "in_list": false,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": null,
+          "in_expert_search": true,
+          "translations": null
+        }
+      }
+    }
+  },
+  "metadata": {
+    "apps_list": [
+      "Entwürfe",
+      "Beteiligungszeitraum",
+      "Stimmabgabe und Umfrage"
+    ]
+  }
+}

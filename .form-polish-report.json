@@ -1,0 +1,27 @@
+{
+  "entities": {
+    "Entwürfe": {
+      "placeholders_set": 3,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Reine Stammdaten mit nur Textfeldern, daher keine numerische Berechnung und keine sinnvollen Standardwerte."
+    },
+    "Beteiligungszeitraum": {
+      "placeholders_set": 4,
+      "defaults_keys": [
+        "startdatum",
+        "enddatum"
+      ],
+      "computed_keys": [
+        "_beteiligungszeitraum_dauer_tage"
+      ],
+      "reason": "Startdatum und Enddatum bilden ein Datumspaar, daher wird die Dauer in Tagen als virtuelles Feld für die Zusammenfassung berechnet; es gibt kein Dauerfeld und keinen Preis."
+    },
+    "Stimmabgabe und Umfrage": {
+      "placeholders_set": 5,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Keine Formeln, da es eine reine Umfrage mit Auswahl- und Textfeldern ohne numerische Berechnung ist."
+    }
+  }
+}
