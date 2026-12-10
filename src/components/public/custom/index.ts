@@ -8,6 +8,7 @@ import { lazy, type ComponentType, type LazyExoticComponent } from 'react';
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const CUSTOM_BLOCKS: Record<string, LazyExoticComponent<ComponentType<any>>> = {
   // <custom:blocks>
+  'zwischenstand/stimmen_balken': lazy(() => import('./ZwischenstandStimmenBalken')),
   // </custom:blocks>
 };
 

@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "pages": [
+    {
+      "slug": "park-abstimmung",
+      "component": "ParkAbstimmungView",
+      "title": "Stadtpark: Entwürfe ansehen und abstimmen",
+      "endpoints": [
+        {
+          "entity": "entwuerfe",
+          "op": "list",
+          "fields": [
+            "titel",
+            "planungsbuero",
+            "bild",
+            "kurzbeschreibung"
+          ]
+        },
+        {
+          "entity": "beteiligungszeitraum",
+          "op": "list",
+          "fields": [
+            "bezeichnung",
+            "startdatum",
+            "enddatum",
+            "hinweis_geschlossen"
+          ]
+        },
+        {
+          "entity": "stimmabgabe_und_umfrage",
+          "op": "create",
+          "fields": [
+            "erster_favorit",
+            "zweiter_favorit",
+            "nutzungshaeufigkeit",
+            "grund_nie",
+            "begleitung",
+            "altersgruppe_kinder",
+            "wuensche",
+            "altersgruppe_person",
+            "postleitzahl"
+          ],
+          "typed": [
+            "nutzungshaeufigkeit",
+            "grund_nie",
+            "begleitung",
+            "altersgruppe_kinder",
+            "wuensche",
+            "altersgruppe_person",
+            "postleitzahl"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "zwischenstand",
+      "component": "ZwischenstandView",
+      "title": "Zwischenstand der Abstimmung",
+      "endpoints": [
+        {
+          "entity": "entwuerfe",
+          "op": "list",
+          "fields": [
+            "titel",
+            "planungsbuero"
+          ]
+        },
+        {
+          "entity": "stimmabgabe_und_umfrage",
+          "op": "list",
+          "fields": [
+            "erster_favorit",
+            "zweiter_favorit"
+          ]
+        }
+      ]
+    }
+  ]
+}
